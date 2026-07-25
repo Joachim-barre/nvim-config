@@ -43,6 +43,7 @@ autocmd TermOpen * tnoremap <C-n> <c-\><c-n>
 noremap a @
 nnoremap <silent> <Tab> :BufferLineCycleNext<cr>
 nnoremap <silent> <S-Tab> :BufferLineCyclePrev<cr>  
+nnoremap <silent> <C-w>T :tabnew %<cr>  
 
 " autocmd BufEnter * set formatoptions-=cro
 " autocmd BufEnter * setlocal formatoptions-=cro
