@@ -47,7 +47,7 @@
             "enabled": true
         },
         "asm_lsp": {
-            "enabled": true,
+            "enabled": false,
             "config": {}
         }
     }
