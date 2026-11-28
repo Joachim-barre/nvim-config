@@ -26,8 +26,8 @@ end
 function M.safe_setup(module_name)
     module = M.safe_require(module_name)
     opts = M.get_opts(module_name)
-    if not (module == null) then
-        if opts ~= null then
+    if type(module)=="table" then
+        if opts ~= nil then
             if not pcall(module.setup, opts) then
                 vim.notify("Coudn't setup module '" .. module_name .. "'")
             end
@@ -36,6 +36,8 @@ function M.safe_setup(module_name)
                 vim.notify("Coudn't setup module '" .. module_name .. "'")
             end
         end
+    else
+        vim.notify("module wasn't a table : '" .. module_name .. "'")
     end
 end
 
