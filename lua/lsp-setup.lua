@@ -64,7 +64,11 @@ function M.setup()
         })
     end
     vim.cmd("autocmd VimEnter * hi LspInlayHint gui=dim,nocombine guifg=DarkGray")
-    vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "Hover documentation" })
+    vim.keymap.set("n", "K", function ()
+        vim.lsp.buf.hover({
+            border = "rounded"
+        })
+    end, { desc = "Hover documentation" })
 end
 
 return M
