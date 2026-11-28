@@ -51,7 +51,6 @@ function M.setup()
                 prefix = '',
                 scope = 'cursor',
             })
-            --vim.lsp.buf.hover()
         end
     })
 
@@ -65,6 +64,7 @@ function M.setup()
         })
     end
     vim.cmd("autocmd VimEnter * hi LspInlayHint gui=dim,nocombine guifg=DarkGray")
+    vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "Hover documentation" })
 end
 
 return M
