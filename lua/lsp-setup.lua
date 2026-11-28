@@ -1,7 +1,8 @@
 local M = {}
 
 function M.setup()
-    local config = vim.g.profile["lspconfig"] or {}
+    local lsp_tbl = vim.g.profile["lsp"] or {}
+    local config = lsp_tbl["config"] or {}
     vim.cmd([[
     augroup _cpp_module
     autocmd!
@@ -43,18 +44,27 @@ function M.setup()
     vim.api.nvim_create_autocmd("CursorHold", {
         callback = function()
             vim.diagnostic.open_float(nil, {
-            focusable = false,
-            close_events = { "BufLeave", "CursorMoved", "InsertEnter", "FocusLost" },
-            border = 'rounded',
-            source = 'always',
-            prefix = '',
-            scope = 'cursor',
-        })
-    end
+                focusable = true,
+                close_events = { "BufLeave", "CursorMoved", "InsertEnter", "FocusLost" },
+                border = 'rounded',
+                source = 'always',
+                prefix = '',
+                scope = 'cursor',
+            })
+            --vim.lsp.buf.hover()
+        end
     })
 
     vim.cmd("autocmd VimEnter * hi NormalFloat guibg=dark")
 
+    if lsp_tbl["inlay_hints"] then
+        vim.api.nvim_create_autocmd("LspAttach", {
+            callback = function(args)
+                vim.lsp.inlay_hint.enable()
+            end,
+        })
+    end
+    vim.cmd("autocmd VimEnter * hi LspInlayHint gui=dim,nocombine guifg=DarkGray")
 end
 
 return M

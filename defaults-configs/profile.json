@@ -30,25 +30,28 @@
         ],
         "rust" : "cargo test && cargo run $end"
     },
-    "lspconfig" : {
-        "rust_analyzer": {
-            "enabled": true,
-            "config": {}
+    "lsp" : {
+        "config": {
+            "rust_analyzer": {
+                "enabled": true,
+                "config": {}
+            },
+            "pyright": {
+                "enabled": true,
+                "config": {}
+            },
+            "clangd": {
+                "enabled": true,
+                "config": {}
+            },
+            "csharp_ls": {
+                "enabled": true
+            },
+            "asm_lsp": {
+                "enabled": false,
+                "config": {}
+            }
         },
-        "pyright": {
-            "enabled": true,
-            "config": {}
-        },
-        "clangd": {
-            "enabled": true,
-            "config": {}
-        },
-        "csharp_ls": {
-            "enabled": true
-        },
-        "asm_lsp": {
-            "enabled": false,
-            "config": {}
-        }
+        "inlay_hints": false
     }
 }
