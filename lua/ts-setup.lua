@@ -2,6 +2,7 @@ local M = {}
 
 function M.setup()
     local ts = require("nvim-treesitter")
+    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
     ts.install({
         "c",
         "c_sharp", 
@@ -25,8 +26,6 @@ function M.setup()
     vim.api.nvim_create_autocmd("FileType", {
       callback = function(args)
         local filetype = vim.bo[args.buf].filetype
-
-        require("nvim-treesitter").install({ filetype }):wait(300000)
 
         pcall(vim.treesitter.start, args.buf)
       end,
